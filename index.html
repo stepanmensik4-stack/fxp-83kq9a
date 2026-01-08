@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness XP</title>
+
+<style>
+body {
+  background:#0f172a;
+  color:white;
+  font-family:-apple-system, BlinkMacSystemFont;
+  padding:20px;
+}
+h1 { text-align:center; }
+.track {
+  position:relative;
+  height:14px;
+  background:#334155;
+  border-radius:10px;
+  margin:50px 0;
+}
+.avatar {
+  position:absolute;
+  top:-28px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:3px solid white;
+}
+.buttons {
+  display:flex;
+  gap:10px;
+}
+button {
+  flex:1;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+}
+.b3 { background:#22c55e; }
+.b2 { background:#38bdf8; }
+.b1 { background:#a855f7; }
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Fitness XP Challenge</h1>
+
+<div class="track">
+  <img id="me" class="avatar" src="me.jpg" style="left:0%">
+  <img id="friend" class="avatar" src="friend.jpg" style="left:0%">
+</div>
+
+<div class="buttons">
+  <button class="b3" onclick="addXP(3)">+3 Trénink</button>
+  <button class="b2" onclick="addXP(2)">+2 Pohyb</button>
+  <button class="b1" onclick="addXP(1)">+1 Regenerace</button>
+</div>
+
+<script>
+let meXP = Number(localStorage.getItem("meXP")) || 0;
+const maxXP = 300;
+
+function update() {
+  document.getElementById("me").style.left =
+    Math.min(meXP / maxXP * 100, 100) + "%";
+}
+
+function addXP(xp) {
+  meXP += xp;
+  localStorage.setItem("meXP", meXP);
+  update();
+}
+
+update();
+</script>
+
+</body>
+</html>
